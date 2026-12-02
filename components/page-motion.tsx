@@ -35,6 +35,7 @@ export function PageMotion() {
     const header = document.querySelector(".site-header");
     const control = backToTop.current;
     let scrollFrame = 0;
+    let scrollStateFrame = 0;
 
     const clearHash = () => {
       if (window.location.hash) {
@@ -70,23 +71,29 @@ export function PageMotion() {
       });
     };
     const updateScrollState = () => {
-      header?.toggleAttribute("data-scrolled", window.scrollY > 12);
-      control?.toggleAttribute("data-visible", window.scrollY > window.innerHeight * 0.8);
+      scrollStateFrame = 0;
+      const scrollY = window.scrollY;
+      header?.toggleAttribute("data-scrolled", scrollY >= 24);
+      control?.toggleAttribute("data-visible", scrollY > window.innerHeight * 0.8);
+    };
+    const scheduleScrollState = () => {
+      if (!scrollStateFrame) scrollStateFrame = window.requestAnimationFrame(updateScrollState);
     };
     updateScrollState();
     openFragment();
     window.addEventListener("click", handleAnchor);
     window.addEventListener("hashchange", openFragment);
-    window.addEventListener("scroll", updateScrollState, { passive: true });
-    window.addEventListener("resize", updateScrollState);
+    window.addEventListener("scroll", scheduleScrollState, { passive: true });
+    window.addEventListener("resize", scheduleScrollState);
 
     return () => {
       revealObserver?.disconnect();
       window.cancelAnimationFrame(scrollFrame);
+      window.cancelAnimationFrame(scrollStateFrame);
       window.removeEventListener("click", handleAnchor);
       window.removeEventListener("hashchange", openFragment);
-      window.removeEventListener("scroll", updateScrollState);
-      window.removeEventListener("resize", updateScrollState);
+      window.removeEventListener("scroll", scheduleScrollState);
+      window.removeEventListener("resize", scheduleScrollState);
     };
   }, []);
 

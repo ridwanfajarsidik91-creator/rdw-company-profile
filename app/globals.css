@@ -80,6 +80,19 @@ a:focus-visible, button:focus-visible {
   border-bottom: 1px solid #e5e9ef;
 }
 
+.site-header[data-scrolled] {
+  background-color: rgb(255 255 255 / 90%);
+  border-bottom-color: rgb(7 28 80 / 13%);
+}
+
+@supports ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
+  .site-header[data-scrolled] {
+    background-color: rgb(255 255 255 / 70%);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+}
+
 .header-inner {
   min-height: 78px;
   display: flex;
@@ -112,7 +125,7 @@ a:focus-visible, button:focus-visible {
 .navigation {
   display: flex;
   align-items: center;
-  gap: clamp(22px, 2.35vw, 34px);
+  gap: clamp(12px, 2.2vw, 34px);
   color: var(--color-navy);
   font-size: .8125rem;
   font-weight: 500;
@@ -122,11 +135,13 @@ a:focus-visible, button:focus-visible {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
+  gap: 7px;
   white-space: nowrap;
   text-underline-offset: 4px;
 }
 
-.navigation a:hover { text-decoration: underline; }
+.navigation a svg { flex: none; }
+.navigation a:is(:hover, :active) { text-decoration: underline; }
 
 .navigation .navigation-contact {
   justify-content: center;
@@ -137,7 +152,7 @@ a:focus-visible, button:focus-visible {
   font-weight: 600;
 }
 
-.navigation .navigation-contact:hover {
+.navigation .navigation-contact:is(:hover, :active) {
   background: #173774;
   text-decoration: none;
 }
@@ -342,7 +357,7 @@ a:focus-visible, button:focus-visible {
     display: grid;
     min-height: 68px;
     grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: 68px auto;
+    grid-template-rows: 68px;
     row-gap: 0;
   }
   .brand img { width: 88px; }
@@ -350,11 +365,14 @@ a:focus-visible, button:focus-visible {
   .menu-toggle { display: inline-flex; }
   .navigation {
     display: none;
-    grid-column: 1 / -1;
+    position: absolute;
+    inset: 100% 0 auto;
     gap: 0;
     max-height: calc(100dvh - 69px);
     overflow-y: auto;
     padding-bottom: 12px;
+    padding-inline: 5%;
+    background: white;
   }
   .navigation a:focus-visible { outline-offset: -3px; }
   .navigation[data-open="true"] { display: flex; flex-direction: column; align-items: stretch; }
@@ -399,7 +417,11 @@ a:focus-visible, button:focus-visible {
     --rdw-motion-ease: cubic-bezier(.22, 1, .36, 1);
   }
 
-  .site-header::after { transition: opacity 240ms var(--rdw-motion-ease); }
+  .site-header {
+    transition: background-color 250ms var(--rdw-motion-ease), border-bottom-color 250ms var(--rdw-motion-ease);
+  }
+
+  .site-header::after { transition: opacity 250ms var(--rdw-motion-ease); }
 
   .navigation a:not(.navigation-contact) {
     text-decoration-line: underline;
@@ -407,7 +429,7 @@ a:focus-visible, button:focus-visible {
     transition: text-decoration-color 220ms var(--rdw-motion-ease);
   }
 
-  .navigation a:not(.navigation-contact):is(:hover, :focus-visible) {
+  .navigation a:not(.navigation-contact):is(:hover, :active, :focus-visible) {
     text-decoration-color: currentColor;
   }
 
@@ -429,7 +451,7 @@ a:focus-visible, button:focus-visible {
   .action-link:is(:hover, :focus-visible) svg { translate: 3px 0; }
 
   @media (max-width: 760px) {
-    .navigation[data-open="true"] { animation: rdw-menu-enter 240ms var(--rdw-motion-ease); }
+    .navigation[data-open="true"] > a { animation: rdw-menu-enter 240ms var(--rdw-motion-ease); }
   }
 
   @media (hover: hover) and (pointer: fine) {

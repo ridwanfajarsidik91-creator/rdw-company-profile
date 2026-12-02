@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { navigation, site } from "../app/site";
+import { NavIcon } from "./nav-icons";
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
@@ -43,6 +44,7 @@ export function Header() {
               className={href === "#kontak" ? "navigation-contact" : undefined}
               onClick={() => setIsOpen(false)}
             >
+              <NavIcon target={href} />
               {label}
             </a>
           ))}
