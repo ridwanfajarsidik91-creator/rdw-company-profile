@@ -183,7 +183,9 @@ a:focus-visible, button:focus-visible {
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: rgb(7 28 80 / 80%);
+  background:
+    radial-gradient(ellipse at center, rgb(5 9 16 / 40%) 0 62%, transparent 100%),
+    linear-gradient(90deg, rgb(7 12 22 / 46%), rgb(7 12 22 / 55%) 32% 68%, rgb(7 12 22 / 40%));
   pointer-events: none;
 }
 

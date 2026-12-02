@@ -142,13 +142,16 @@
   height: 44px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: white;
   color: var(--color-navy);
   box-shadow: 0 5px 14px #071c5014;
 }
 
 .back-to-top {
   inset-block-end: calc(max(16px, env(safe-area-inset-bottom)) + 52px);
+  border-color: var(--color-navy);
+  border-radius: 50%;
+  background: var(--color-navy);
+  color: var(--light-gold);
   visibility: hidden;
   opacity: 0;
 }
@@ -166,6 +169,11 @@
 @keyframes rdw-section-enter {
   from { opacity: .47; translate: var(--reveal-x, 0px) var(--reveal-y, 52px); }
   to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes rdw-hero-slide {
+  from { translate: 0 52px; }
+  to { translate: 0 0; }
 }
 
 @keyframes rdw-image-reveal {
@@ -239,6 +247,8 @@
   .partnership-inner[data-revealed] > .action-link {
     animation: rdw-section-enter var(--section-reveal-duration) var(--rdw-motion-ease) var(--reveal-delay, 0ms) backwards;
   }
+
+  .hero-copy[data-revealed] > :not(h1) { animation-name: rdw-hero-slide; }
 
   .section-heading[data-revealed] > :nth-child(2),
   :is(.product-card, .customer-card, .service-card):nth-child(2),

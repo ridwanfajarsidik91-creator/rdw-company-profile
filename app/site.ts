@@ -7,6 +7,7 @@ export const site = {
   url: "https://www.rdw.company/",
   name: "RDW — Supplier & Distributor",
   logo: "/images/logo-rdw.webp",
+  // TODO: ganti dengan foto asli RDW (armada, keranjang ayam, lokasi).
   heroPhoto: "/images/hero-ayam-rdw.webp",
   title: "RDW | Supplier Ayam Hidup & Ayam Gebrus di Bandung Barat",
   description:
