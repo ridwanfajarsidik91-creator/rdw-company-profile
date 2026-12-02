@@ -1,12 +1,21 @@
+import { productSpecifications } from "./operational-data";
+
+const phone = "+6287797801293";
+
 export const site = {
   domain: "www.rdw.company",
   url: "https://www.rdw.company/",
   name: "RDW — Supplier & Distributor",
   logo: "/images/logo-rdw.webp",
+  heroPhoto: "/images/hero-ayam-rdw.webp",
   title: "RDW | Supplier Ayam Hidup & Ayam Gebrus di Bandung Barat",
   description:
     "RDW memasok dan mendistribusikan ayam hidup serta ayam gebrus dari Bandung Barat untuk pasar tradisional, rumah potong ayam, dan industri pengolahan.",
   email: "info@rdw.company",
+  phone,
+  phoneDisplay: "0877 9780 1293",
+  phoneHref: `tel:${phone}`,
+  whatsapp: `https://wa.me/${phone.slice(1)}?text=Halo%20RDW%2C%20saya%20ingin%20minta%20penawaran%20ayam`,
   address: {
     streetAddress: "Jl. Cipeusing, RT.04/RW.04, Kertawangi",
     district: "Kec. Cisarua",
@@ -22,52 +31,65 @@ export const navigation = [
   ["#home", "Home"],
   ["#tentang", "Tentang"],
   ["#produk", "Produk"],
-  ["#mitra", "Kemitraan"],
+  ["#pemesanan", "Pemesanan"],
   ["#kontak", "Kontak"],
 ] as const;
 
-export const products = [
+type CatalogPhoto = {
+  name: string;
+  photo: string;
+  alt: string;
+  description: string;
+  caption?: string;
+};
+
+// TODO: isi data path, alt, dan caption saat foto asli setiap produk tersedia.
+export const products: ReadonlyArray<CatalogPhoto & {
+  weightRange?: string;
+  packaging?: string;
+}> = [
   {
     name: "Ayam Gebrus",
     photo: "/images/ayam-gebrus.webp",
     alt: "Ayam potong utuh yang telah dibersihkan",
-    description:
-      "Ayam potong segar untuk pedagang pasar tradisional, distributor, dan bahan baku industri pengolahan ayam.",
+    description: "Ayam broiler yang sudah dipotong dan dibersihkan, siap dijual utuh atau diolah.",
+    ...productSpecifications.ayamGebrus,
   },
   {
     name: "Ayam Hidup",
     photo: "/images/ayam-hidup.webp",
     alt: "Ayam broiler hidup berbulu putih di kandang",
-    description:
-      "Pasokan ayam broiler hidup untuk rumah potong ayam, pedagang, dan kebutuhan perdagangan ayam hidup.",
+    description: "Ayam broiler hidup untuk rumah potong ayam (RPA) dan pedagang.",
+    ...productSpecifications.ayamHidup,
   },
 ];
 
-export const customers = [
+// TODO: isi data path, alt, dan caption saat foto asli setiap kategori pelanggan tersedia.
+export const customers: ReadonlyArray<CatalogPhoto & { category: string }> = [
   {
     name: "Pasar Tradisional",
-    category: "Wet Market",
+    category: "Pasar Basah",
     photo: "/images/pasar.webp",
     alt: "Lapak ayam potong di pasar tradisional",
     description: "Pedagang ayam potong di pasar tradisional dan pasar basah.",
   },
   {
     name: "Rumah Potong Ayam (RPA)",
-    category: "Slaughterhouse",
+    category: "Rumah Potong",
     photo: "/images/rpa.webp",
     alt: "Peralatan baja tahan karat di rumah potong ayam",
     description: "Pasokan ayam hidup untuk kebutuhan pemotongan.",
   },
   {
     name: "Industri Pengolahan Ayam",
-    category: "Processing",
+    category: "Pengolahan",
     photo: "/images/pengolahan.webp",
     alt: "Pekerja menyiapkan potongan ayam di meja produksi",
-    description: "Bahan baku ayam gebrus untuk produksi parting, boneless, dan olahan ayam.",
+    description: "Bahan baku ayam gebrus untuk produksi potongan ayam, daging tanpa tulang, dan olahan ayam.",
   },
   {
     name: "Distributor & Pedagang Besar",
-    category: "Wholesale",
+    category: "Grosir",
     photo: "/images/distributor.webp",
     alt: "Peti distribusi di dalam gudang penyimpanan",
     description: "Pasokan ayam untuk perdagangan dan jaringan distribusi.",

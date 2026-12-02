@@ -8,6 +8,7 @@
 .corporate-footer h2 { color: white; }
 .corporate-footer .eyebrow { color: var(--light-gold); }
 .footer-heading .section-heading { margin-bottom: clamp(24px, 3vw, 36px); }
+.footer-heading .section-description { color: inherit; }
 
 .footer-columns {
   display: grid;

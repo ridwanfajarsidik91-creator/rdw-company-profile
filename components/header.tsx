@@ -20,9 +20,9 @@ export function Header() {
       }}
     >
       <div className="container-shell header-inner">
-        <a href="#home" className="brand" aria-label="RDW — Supplier & Distributor, beranda" onClick={() => setIsOpen(false)}>
+        <a href="#home" className="brand" aria-label="RDW — Pemasok dan Distributor, beranda" onClick={() => setIsOpen(false)}>
           <Image src={site.logo} alt="" width={108} height={48} loading="eager" unoptimized />
-          <span>Supplier &amp;<br />Distributor</span>
+          <span>Pemasok &amp;<br />Distributor</span>
         </a>
         <button
           ref={toggle}

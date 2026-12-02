@@ -3,6 +3,7 @@
 import { ArrowDown } from "lucide-react";
 import { motion, useScroll, useSpring, useTransform, type UseScrollOptions } from "motion/react";
 import Image from "next/image";
+import { site } from "../app/site";
 import { useRef, useSyncExternalStore, type ReactNode, type RefObject } from "react";
 
 const mobileQuery = "(max-width: 760px)";
@@ -42,10 +43,10 @@ export function HeroParallax({ children }: { children: ReactNode }) {
     <section ref={target} id="home" className="hero" aria-labelledby="hero-title">
       <motion.div className="hero-parallax-background" aria-hidden="true" style={{ y, scale }}>
         <Image
-          src="/images/hero-ayam-rdw.webp"
+          src={site.heroPhoto}
           alt=""
           fill
-          sizes="(max-width: 760px) 120svh, 100vw"
+          sizes="(max-width: 1536px) 100vw, 1536px"
           loading="eager"
           fetchPriority="high"
         />

@@ -1,12 +1,17 @@
 import { ClipboardList, Handshake, MessagesSquare, PackageCheck, Truck } from "lucide-react";
+import { businessDetails } from "../app/operational-data";
 import { SectionHeading } from "./ui";
 
 const advantages = [
-  { title: "Koordinasi pasokan", description: "Pembahasan dimulai dari jenis ayam, jumlah, dan jadwal yang dibutuhkan mitra.", icon: ClipboardList },
-  { title: "Kualitas produk", description: "Jenis dan spesifikasi produk dibahas di awal agar pesanan sesuai kebutuhan usaha.", icon: PackageCheck },
-  { title: "Efisiensi distribusi", description: "Tujuan dan jadwal pengiriman dibahas bersama untuk mendukung perencanaan distribusi.", icon: Truck },
-  { title: "Kemitraan jangka panjang", description: "RDW terbuka untuk membahas kebutuhan pasokan rutin dan ketentuan kerja sama.", icon: Handshake },
-  { title: "Pelayanan bisnis profesional", description: "Mitra dapat membahas penawaran, pesanan, dan kebutuhan pengiriman dengan tim RDW.", icon: MessagesSquare },
+  { title: "Pasokan terjadwal", description: "Kebutuhan jenis, jumlah, dan jadwal dibahas di awal.", icon: ClipboardList },
+  { title: "Spesifikasi jelas", description: "Ukuran dan kondisi ayam disepakati sebelum pengiriman.", icon: PackageCheck },
+  { title: "Pengiriman sesuai jadwal", description: "Tujuan dan waktu kirim direncanakan bersama.", icon: Truck },
+  { title: "Kemitraan jangka panjang", description: "Terbuka untuk langganan rutin.", icon: Handshake },
+  ...(businessDetails.responseHours ? [{
+    title: "Respon cepat via WhatsApp",
+    description: `Tim kami siap dihubungi ${businessDetails.responseHours} via WhatsApp.`,
+    icon: MessagesSquare,
+  }] : []),
 ];
 
 export function BusinessAdvantages() {

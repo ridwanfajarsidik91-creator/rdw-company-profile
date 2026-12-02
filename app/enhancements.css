@@ -95,6 +95,14 @@
   gap: 20px;
 }
 
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 20px;
+}
+
+.profile-grid > .metric-tile { grid-column: auto; }
+
 .metric-tile { grid-column: span 2; padding: clamp(16px, 3vw, 28px); }
 .metric-tile dt { color: var(--gold-ink); font-weight: 720; }
 .metric-tile dd { margin: 3px 0 0; color: var(--muted); }
@@ -105,6 +113,7 @@
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
+.profile-grid .metric-tile dd:first-of-type { font-size: clamp(1.125rem, 2vw, 1.5rem); }
 .counter-value { display: inline-block; }
 
 .operations-photo { grid-column: span 3; border-radius: 12px; overflow: hidden; }
@@ -122,7 +131,7 @@
   transform-origin: left center;
 }
 
-.back-to-top {
+.back-to-top, .whatsapp-float {
   position: fixed;
   inset-inline-end: max(16px, env(safe-area-inset-right));
   inset-block-end: max(16px, env(safe-area-inset-bottom));
@@ -136,9 +145,20 @@
   background: white;
   color: var(--color-navy);
   box-shadow: 0 5px 14px #071c5014;
+}
+
+.back-to-top {
+  inset-block-end: calc(max(16px, env(safe-area-inset-bottom)) + 52px);
   visibility: hidden;
   opacity: 0;
 }
+
+.whatsapp-float {
+  border-color: var(--color-gold);
+  background: var(--color-gold);
+}
+
+.whatsapp-float:hover { background: var(--light-gold); }
 
 .back-to-top:is([data-visible], :focus-visible) { visibility: visible; opacity: 1; }
 .back-to-top:hover { border-color: var(--color-gold); }

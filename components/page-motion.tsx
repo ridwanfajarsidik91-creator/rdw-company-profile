@@ -1,8 +1,9 @@
 "use client";
 
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, MessageCircle } from "lucide-react";
 import { motion, useScroll } from "motion/react";
 import { useEffect, useRef } from "react";
+import { site } from "../app/site";
 
 const revealThreshold = 0.12;
 
@@ -94,6 +95,9 @@ export function PageMotion() {
       <motion.div className="scroll-progress" style={{ scaleX: scrollYProgress }} aria-hidden="true" />
       <a ref={backToTop} href="#home" className="back-to-top" aria-label="Kembali ke atas">
         <ArrowUp size={19} aria-hidden="true" />
+      </a>
+      <a href={site.whatsapp} className="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp RDW">
+        <MessageCircle size={22} aria-hidden="true" />
       </a>
     </>
   );

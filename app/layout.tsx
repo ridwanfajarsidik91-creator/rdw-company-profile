@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { OrganizationSchema } from "../components/organization-schema";
 import { site } from "./site";
 import { siteOrigin } from "./site-origin";
 import "./globals.css";
@@ -44,6 +45,7 @@ export const viewport: Viewport = { themeColor: "#071C50" };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="id">
+      <head><OrganizationSchema /></head>
       <body>{children}</body>
     </html>
   );

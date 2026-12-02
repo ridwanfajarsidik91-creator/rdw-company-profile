@@ -22,7 +22,7 @@ export function SupplyChain() {
             <Connector />
           </li>
           <li data-reveal>
-            <div className="chain-node chain-node-rdw"><Boxes size={22} aria-hidden="true" /> RDW — Supplier &amp; Distributor</div>
+            <div className="chain-node chain-node-rdw"><Boxes size={22} aria-hidden="true" /> RDW — Pemasok &amp; Distributor</div>
             <Connector />
           </li>
           <li className="chain-branches">
