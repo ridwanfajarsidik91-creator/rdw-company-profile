@@ -1,11 +1,17 @@
-import { Bird, Boxes } from "lucide-react";
+import { Boxes, Factory, Store, Truck, Warehouse } from "lucide-react";
+import { ChickenIcon } from "./chicken-icon";
 import { SectionHeading } from "./ui";
 
-const destinations = ["Pasar Tradisional", "Rumah Potong Ayam", "Industri Pengolahan"];
+const destinations = [
+  { name: "Pasar Tradisional", Icon: Store },
+  { name: "Rumah Potong Ayam", Icon: Warehouse },
+  { name: "Industri Pengolahan", Icon: Factory },
+  { name: "Distributor & Pedagang Besar", Icon: Truck },
+];
 
-function Connector({ horizontal = false }: { horizontal?: boolean }) {
+function Connector({ kind = "down" }: { kind?: "down" | "rail" | "mobile-rail" | "mobile-trunk" }) {
   return (
-    <div className={horizontal ? "chain-line chain-line-horizontal" : "chain-line"} aria-hidden="true">
+    <div className={`chain-line chain-line-${kind}`} aria-hidden="true">
       <span />
     </div>
   );
@@ -18,7 +24,7 @@ export function SupplyChain() {
         <SectionHeading id="rantai-pasokan-title" label="Rantai pasokan" title="Dari pemasok ke pelanggan bisnis." />
         <ol className="chain-diagram" data-reveal role="list" aria-label="Alur distribusi RDW">
           <li data-reveal>
-            <div className="chain-node"><Bird size={22} aria-hidden="true" /> Pemasok Ayam</div>
+            <div className="chain-node"><ChickenIcon /> Pemasok Ayam</div>
             <Connector />
           </li>
           <li data-reveal>
@@ -26,12 +32,17 @@ export function SupplyChain() {
             <Connector />
           </li>
           <li className="chain-branches">
-            <Connector horizontal />
+            <Connector kind="rail" />
+            <Connector kind="mobile-trunk" />
+            <Connector kind="mobile-rail" />
             <ul className="chain-destinations" role="list">
-              {destinations.map((destination) => (
-                <li key={destination} data-reveal>
+              {destinations.map(({ name, Icon }) => (
+                <li key={name} data-reveal>
                   <Connector />
-                  <span className="chain-node">{destination}</span>
+                  <span className="chain-node">
+                    <Icon size={22} aria-hidden="true" focusable="false" />
+                    {name}
+                  </span>
                 </li>
               ))}
             </ul>

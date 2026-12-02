@@ -49,23 +49,38 @@
   transform-origin: center top;
 }
 
-.chain-line-horizontal {
+.chain-line-down > span::after {
   position: absolute;
-  inset: 0 calc(100% / 6) auto;
+  content: "";
+  bottom: 1px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--color-gold);
+  border-bottom: 2px solid var(--color-gold);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.chain-line-rail,
+.chain-line-mobile-rail {
+  position: absolute;
+  inset: 0 12.5% auto;
   width: auto;
   height: 2px;
 }
 
-.chain-line-horizontal > span { transform-origin: center; }
+.chain-line:is(.chain-line-rail, .chain-line-mobile-rail) > span { transform-origin: center; }
+.chain-line-mobile-rail, .chain-line-mobile-trunk { display: none; }
 .chain-branches { position: relative; }
 
 .chain-destinations {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-.chain-destinations > li { padding-inline: 7px; }
-.chain-destinations .chain-node { width: 100%; font-size: .9rem; padding-inline: 10px; }
+.chain-destinations > li { display: flex; flex-direction: column; padding-inline: 6px; }
+.chain-destinations .chain-line { flex: none; }
+.chain-destinations .chain-node { flex: 1; width: 100%; font-size: .9rem; padding-inline: 8px; }
 
 .advantages-layout {
   display: grid;
@@ -221,13 +236,13 @@
     animation: rdw-line-vertical var(--section-reveal-duration) var(--rdw-motion-ease) var(--line-delay, 0ms) backwards;
   }
 
-  .chain-diagram[data-revealed] .chain-line-horizontal > span {
+  .chain-diagram[data-revealed] :is(.chain-line-rail, .chain-line-mobile-rail) > span {
     animation-name: rdw-line-horizontal;
-    --line-delay: calc(2 * var(--section-reveal-step));
   }
 
   .chain-diagram > li:nth-child(2) > .chain-line { --line-delay: var(--section-reveal-step); }
-  .chain-destinations .chain-line { --line-delay: calc(3 * var(--section-reveal-step)); }
+  .chain-branches { --line-delay: calc(2 * var(--section-reveal-step)); }
+  .chain-destinations .chain-line { --line-delay: calc(var(--reveal-delay) + var(--section-reveal-step)); }
   .chain-diagram .chain-node { --reveal-y: 0px; }
 
   .back-to-top { transition: opacity 240ms var(--rdw-motion-ease), border-color 240ms var(--rdw-motion-ease); }
@@ -268,6 +283,9 @@
   .chain-destinations li:nth-child(3),
   .advantages-list li:nth-child(5) { --reveal-delay: calc(4 * var(--section-reveal-step)); }
 
+  .chain-destinations li:nth-child(4) { --reveal-delay: calc(5 * var(--section-reveal-step)); }
+  .chain-line-mobile-rail { --line-delay: calc(4 * var(--section-reveal-step)); }
+
   @media (min-width: 761px) {
     .about .section-heading > :not(h2) { --reveal-x: -52px; --reveal-y: 0px; }
     .advantages-list li { --reveal-x: 52px; --reveal-y: 0px; }
@@ -279,11 +297,24 @@
   .metric-tile, .operations-photo { grid-column: 1 / -1; }
 }
 
-@media (max-width: 540px) {
-  .chain-destinations { grid-template-columns: 1fr; gap: 8px; }
-  .chain-destinations > li { padding-inline: 0; }
-  .chain-destinations .chain-node { min-height: 48px; }
-  .chain-line-horizontal, .chain-destinations .chain-line { display: none; }
+@media (max-width: 680px) {
+  .chain-destinations {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+  }
+  .chain-destinations .chain-node {
+    flex-direction: column;
+    gap: 6px;
+    padding-block: 10px;
+  }
+  .chain-line-rail { inset-inline: 25%; }
+  .chain-line-mobile-rail { display: block; inset: 50% 25% auto; }
+  .chain-line-mobile-trunk {
+    display: block;
+    position: absolute;
+    inset: 0 auto 50% calc(50% - 1px);
+    height: auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
